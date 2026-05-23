@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MYCHAL FX</title>
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Rajdhani:wght@300;400;600&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+  :root {
+    --gold: #f5c518;
+    --gold-dark: #c9970d;
+    --gold-glow: rgba(245, 197, 24, 0.4);
+    --bg-deep: #030508;
+    --bg-mid: #070c14;
+    --text: #e8e0d0;
+    --muted: #7a7060;
+  }
+
+  body {
+    min-height: 100vh;
+    background: var(--bg-deep);
+    font-family: 'Rajdhani', sans-serif;
+    color: var(--text);
+    overflow-x: hidden;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+  }
+
+  /* ── animated grid background ── */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image:
+      linear-gradient(rgba(245,197,24,.04) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(245,197,24,.04) 1px, transparent 1px);
+    background-size: 60px 60px;
+    animation: gridDrift 20s linear infinite;
+    pointer-events: none;
+    z-index: 0;
+  }
+  @keyframes gridDrift {
+    from { background-position: 0 0; }
+    to   { background-position: 60px 60px; }
+  }
+
+  /* ── radial glow orbs ── */
+  .orb {
+    position: fixed;
+    border-radius: 50%;
+    filter: blur(120px);
+    pointer-events: none;
+    z-index: 0;
+  }
+  .orb-1 {
+    width: 500px; height: 500px;
+    background: radial-gradient(circle, rgba(245,197,24,.18), transparent 70%);
+    top: -150px; left: -150px;
+    animation: orbFloat1 12s ease-in-out infinite alternate;
+  }
+  .orb-2 {
+    width: 400px; height: 400px;
+    background: radial-gradient(circle, rgba(180,120,0,.15), transparent 70%);
+    bottom: -100px; right: -100px;
+    animation: orbFloat2 15s ease-in-out infinite alternate;
+  }
+  @keyframes orbFloat1 { from { transform: translate(0,0); } to { transform: translate(60px, 40px); } }
+  @keyframes orbFloat2 { from { transform: translate(0,0); } to { transform: translate(-40px, -60px); } }
+
+  /* ── card wrapper ── */
+  .card {
+    position: relative;
+    z-index: 1;
+    width: min(420px, 92vw);
+    background: linear-gradient(160deg, rgba(12,18,30,.95) 0%, rgba(5,9,16,.98) 100%);
+    border: 1px solid rgba(245,197,24,.2);
+    border-radius: 20px;
+    padding: 36px 28px 40px;
+    text-align: center;
+    box-shadow:
+      0 0 0 1px rgba(245,197,24,.06),
+      0 8px 60px rgba(0,0,0,.7),
+      0 0 100px rgba(245,197,24,.05);
+    animation: cardIn .9s cubic-bezier(.22,1,.36,1) both;
+  }
+  @keyframes cardIn {
+    from { opacity: 0; transform: translateY(40px) scale(.96); }
+    to   { opacity: 1; transform: translateY(0) scale(1); }
+  }
+
+  /* ── corner accents ── */
+  .card::before, .card::after {
+    content: '';
+    position: absolute;
+    width: 22px; height: 22px;
+    border-color: var(--gold);
+    border-style: solid;
+  }
+  .card::before { top: 10px; left: 10px; border-width: 2px 0 0 2px; border-radius: 4px 0 0 0; }
+  .card::after  { bottom: 10px; right: 10px; border-width: 0 2px 2px 0; border-radius: 0 0 4px 0; }
+
+  /* ── logo ── */
+  .logo-wrap {
+    margin-bottom: 28px;
+    animation: fadeUp .7s .2s both;
+  }
+  .logo {
+    display: inline-flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+  }
+  .logo-text {
+    font-family: 'Orbitron', monospace;
+    font-weight: 900;
+    font-size: clamp(2rem, 8vw, 2.8rem);
+    letter-spacing: .12em;
+    background: linear-gradient(135deg, #ffe066 0%, #f5c518 40%, #c9970d 75%, #7a5c00 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    text-shadow: none;
+    position: relative;
+  }
+  .logo-sub {
+    font-family: 'Rajdhani', sans-serif;
+    font-weight: 300;
+    font-size: .72rem;
+    letter-spacing: .45em;
+    color: var(--muted);
+    text-transform: uppercase;
+  }
+  .logo-line {
+    width: 60px; height: 1px;
+    background: linear-gradient(90deg, transparent, var(--gold), transparent);
+    margin: 6px auto 0;
+  }
+
+  /* ── video box ── */
+  .video-box {
+    width: 100%;
+    aspect-ratio: 16/9;
+    border-radius: 12px;
+    border: 1px solid rgba(245,197,24,.25);
+    background:
+      linear-gradient(135deg, rgba(20,26,40,.9) 0%, rgba(8,12,20,.95) 100%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    position: relative;
+    overflow: hidden;
+    margin-bottom: 28px;
+    animation: fadeUp .7s .35s both;
+    box-shadow: inset 0 0 40px rgba(0,0,0,.5), 0 0 30px rgba(245,197,24,.06);
+  }
+  /* scanning line */
+  .video-box::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: repeating-linear-gradient(
+      0deg,
+      transparent,
+      transparent 3px,
+      rgba(245,197,24,.015) 3px,
+      rgba(245,197,24,.015) 4px
+    );
+    pointer-events: none;
+  }
+  .play-icon {
+    width: 54px; height: 54px;
+    border-radius: 50%;
+    border: 2px solid rgba(245,197,24,.5);
+    display: flex; align-items: center; justify-content: center;
+    position: relative;
+    animation: pulse 2.5s ease-in-out infinite;
+  }
+  .play-icon::before {
+    content: '';
+    border: 11px solid transparent;
+    border-left: 18px solid var(--gold);
+    margin-left: 5px;
+  }
+  @keyframes pulse {
+    0%,100% { box-shadow: 0 0 0 0 var(--gold-glow); }
+    50%      { box-shadow: 0 0 0 14px rgba(245,197,24,0); }
+  }
+  .video-label {
+    font-family: 'Orbitron', monospace;
+    font-size: .7rem;
+    letter-spacing: .3em;
+    color: var(--muted);
+    text-transform: uppercase;
+  }
+
+  /* ── description ── */
+  .desc {
+    font-size: 1.05rem;
+    font-weight: 400;
+    line-height: 1.65;
+    color: rgba(232,224,208,.72);
+    letter-spacing: .02em;
+    max-width: 320px;
+    margin: 0 auto 32px;
+    animation: fadeUp .7s .5s both;
+  }
+  .desc span {
+    color: var(--gold);
+    font-weight: 600;
+  }
+
+  /* ── divider ── */
+  .divider {
+    width: 100%;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, rgba(245,197,24,.2), transparent);
+    margin-bottom: 28px;
+    animation: fadeUp .7s .55s both;
+  }
+
+  /* ── telegram button ── */
+  .tg-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 14px 34px;
+    border-radius: 50px;
+    background: linear-gradient(135deg, #f5c518 0%, #c9970d 100%);
+    color: #0a0800;
+    font-family: 'Orbitron', monospace;
+    font-size: .78rem;
+    font-weight: 700;
+    letter-spacing: .18em;
+    text-transform: uppercase;
+    text-decoration: none;
+    position: relative;
+    overflow: hidden;
+    transition: transform .2s, box-shadow .2s;
+    box-shadow: 0 4px 30px rgba(245,197,24,.35), 0 0 0 1px rgba(245,197,24,.2);
+    animation: fadeUp .7s .65s both;
+  }
+  .tg-btn::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, rgba(255,255,255,.25) 0%, transparent 60%);
+    border-radius: inherit;
+  }
+  .tg-btn:hover {
+    transform: translateY(-3px) scale(1.03);
+    box-shadow: 0 8px 40px rgba(245,197,24,.5), 0 0 0 1px rgba(245,197,24,.4);
+  }
+  .tg-btn:active { transform: scale(.98); }
+
+  /* telegram icon */
+  .tg-icon {
+    width: 20px; height: 20px;
+    fill: #0a0800;
+    flex-shrink: 0;
+  }
+
+  /* ── city badge ── */
+  .city {
+    margin-top: 22px;
+    font-size: .7rem;
+    letter-spacing: .35em;
+    color: var(--muted);
+    text-transform: uppercase;
+    animation: fadeUp .7s .75s both;
+  }
+  .city span { color: rgba(245,197,24,.5); }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  /* noise overlay */
+  .noise {
+    position: fixed; inset: 0; z-index: 2;
+    pointer-events: none;
+    opacity: .03;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    background-size: 200px 200px;
+  }
+</style>
+</head>
+<body>
+
+<div class="orb orb-1"></div>
+<div class="orb orb-2"></div>
+<div class="noise"></div>
+
+<div class="card">
+
+  <!-- LOGO -->
+  <div class="logo-wrap">
+    <div class="logo">
+      <div class="logo-text">MYCHAL FX</div>
+      <div class="logo-sub">Trading · Signals · Analysis</div>
+      <div class="logo-line"></div>
+    </div>
+  </div>
+
+  <!-- VIDEO BOX -->
+  <div class="video-box">
+    <div class="play-icon"></div>
+    <div class="video-label">Video Show Here</div>
+  </div>
+
+  <!-- DESCRIPTION -->
+  <p class="desc">
+    Master the markets with <span>MYCHAL FX</span> — premium trading signals,
+    expert analysis & real-time insights crafted for serious traders.
+  </p>
+
+  <div class="divider"></div>
+
+  <!-- TELEGRAM BUTTON -->
+  <a href="https://t.me/mychalfx00" target="_blank" class="tg-btn">
+    <svg class="tg-icon" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+      <path d="M12 0C5.373 0 0 5.373 0 12s5.373 12 12 12 12-5.373 12-12S18.627 0 12 0zm5.894 8.221-1.97 9.28c-.145.658-.537.818-1.084.508l-3-2.21-1.447 1.394c-.16.16-.295.295-.605.295l.213-3.053 5.56-5.023c.242-.213-.054-.333-.373-.12L7.28 13.838l-2.96-.924c-.643-.204-.657-.643.136-.953l11.57-4.461c.537-.194 1.006.131.868.721z"/>
+    </svg>
+    View in Telegram
+  </a>
+
+  <!-- CITY -->
+  <div class="city">📍 <span>Karachi,</span> Pakistan</div>
+
+</div>
+
+</body>
+</html>
